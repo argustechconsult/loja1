@@ -1,6 +1,6 @@
 "use client"
 
-import { notFound } from "next/navigation";
+import { notFound, useParams } from "next/navigation";
 import Image from "next/image";
 import { products } from "@/lib/data";
 import { Button } from "@/components/ui/button";
@@ -17,8 +17,9 @@ type ProductPageProps = {
 export default function ProductPage({ params }: ProductPageProps) {
   const { addToCart } = useCart();
   const { toast } = useToast();
+  const pageParams = useParams();
   
-  const product = products.find((p) => p.slug === params.slug);
+  const product = products.find((p) => p.slug === pageParams.slug);
 
   if (!product) {
     notFound();
