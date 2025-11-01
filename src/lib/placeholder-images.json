@@ -1,3 +1,58 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-1",
+      "description": "Stylish woman in a modern outfit posing in a city street",
+      "imageUrl": "https://images.unsplash.com/photo-1627577279497-4b24bf1021b6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxmYXNoaW9uJTIwbW9kZWx8ZW58MHx8fHwxNzYxOTk4ODU0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fashion model"
+    },
+    {
+      "id": "product-1",
+      "description": "Elegant teal summer dress on a mannequin",
+      "imageUrl": "https://images.unsplash.com/photo-1595065994176-97012c73bb67?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx0ZWFsJTIwZHJlc3N8ZW58MHx8fHwxNzYyMDM0OTUyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "teal dress"
+    },
+    {
+      "id": "product-2",
+      "description": "Classic white linen shirt folded neatly",
+      "imageUrl": "https://images.unsplash.com/photo-1622445275463-afa2ab738c34?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3aGl0ZSUyMHNoaXJ0fGVufDB8fHx8MTc2MTk4MDc3N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "white shirt"
+    },
+    {
+      "id": "product-3",
+      "description": "High-waisted dark wash denim jeans",
+      "imageUrl": "https://images.unsplash.com/photo-1658910453954-6ca847bb7470?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkZW5pbSUyMGplYW5zfGVufDB8fHx8MTc2MTk0OTEzNnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "denim jeans"
+    },
+    {
+      "id": "product-4",
+      "description": "Soft beige cashmere sweater",
+      "imageUrl": "https://images.unsplash.com/photo-1623393807193-e095f7944161?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxiZWlnZSUyMHN3ZWF0ZXJ8ZW58MHx8fHwxNzYxOTkwNjA0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "beige sweater"
+    },
+    {
+      "id": "product-5",
+      "description": "Black tailored blazer for a professional look",
+      "imageUrl": "https://images.unsplash.com/photo-1481971731561-2727a53646dd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxibGFjayUyMGJsYXplcnxlbnwwfHx8fDE3NjE5NTEzODF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "black blazer"
+    },
+    {
+      "id": "product-6",
+      "description": "Flowy floral print maxi skirt",
+      "imageUrl": "https://images.unsplash.com/photo-1656330117293-f0f45036810a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmbG9yYWwlMjBza2lydHxlbnwwfHx8fDE3NjE5ODU2NTB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "floral skirt"
+    },
+    {
+      "id": "product-7",
+      "description": "Leather crossbody bag in a tan color",
+      "imageUrl": "https://images.unsplash.com/photo-1647540945262-7da3bd1a3d96?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxsZWF0aGVyJTIwYmFnfGVufDB8fHx8MTc2MTk5MzIzMHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "leather bag"
+    },
+    {
+      "id": "product-8",
+      "description": "Striped long-sleeve boat neck t-shirt",
+      "imageUrl": "https://images.unsplash.com/photo-1590061826933-c84b0891bc03?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzdHJpcGVkJTIwc2hpcnR8ZW58MHx8fHwxNzYxOTg3NzAzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "striped shirt"
+    }
+  ]
 }
