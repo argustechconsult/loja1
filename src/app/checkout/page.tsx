@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { useCart } from "@/hooks/use-cart";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
@@ -11,34 +12,35 @@ import { useRouter } from "next/navigation";
 import { useToast } from "@/hooks/use-toast";
 
 export default function CheckoutPage() {
-  const { cartItems, cartTotal, cartCount } = useCart();
+  const { cartItems, cartTotal, cartCount, clearCart } = useCart();
   const router = useRouter();
   const { toast } = useToast();
 
-  if (cartCount === 0) {
-    // router.push is a client side hook, so we should check for window object
-    if (typeof window !== "undefined") {
+  useEffect(() => {
+    if (cartCount === 0) {
       router.push("/shop");
     }
-    return null;
-  }
+  }, [cartCount, router]);
   
   const handlePayment = (e: React.FormEvent) => {
     e.preventDefault();
-    // Simulate API call to Abacate Pay and redirect
     toast({
         title: "Redirecionando para pagamento...",
         description: "Você será redirecionado para o Abacate Pay 🥑."
     });
 
-    // Simulate success/failure
     setTimeout(() => {
-        if (Math.random() > 0.1) { // 90% success rate
+        if (Math.random() > 0.1) {
+            clearCart();
             router.push('/checkout/success');
         } else {
             router.push('/checkout/error');
         }
     }, 2000);
+  }
+
+  if (cartCount === 0) {
+    return null;
   }
 
   return (
