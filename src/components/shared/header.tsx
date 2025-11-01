@@ -21,7 +21,6 @@ export function Header() {
   const navItems = [
     { href: "/", label: "Home" },
     { href: "/shop", label: "Loja" },
-    { href: "/admin", label: "Admin" },
   ];
 
   return (
@@ -40,6 +39,13 @@ export function Header() {
                 </Button>
               </li>
             ))}
+             {user?.type === 'admin' && (
+              <li>
+                <Button variant="ghost" asChild>
+                  <Link href="/admin">Admin</Link>
+                </Button>
+              </li>
+            )}
           </ul>
         </nav>
         <div className="flex items-center gap-2">

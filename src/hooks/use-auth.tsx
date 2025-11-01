@@ -2,19 +2,16 @@
 
 import { createContext, useContext, useState, useEffect, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
+import type { User } from "@/lib/types";
+import { users } from "@/lib/data";
+import { useToast } from "./use-toast";
 
-// Simulação de um tipo de usuário
-type User = {
-  id: string;
-  name: string;
-  email: string;
-};
 
 type AuthContextType = {
   user: User | null;
   isAuthenticated: boolean;
   isLoading: boolean;
-  login: (name: string, email: string) => void;
+  login: (email: string, pass: string) => void;
   logout: () => void;
 };
 
@@ -24,6 +21,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const router = useRouter();
+  const { toast } = useToast();
 
   useEffect(() => {
     // Tenta carregar o usuário do localStorage ao iniciar
@@ -40,11 +38,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const login = (name: string, email: string) => {
-    const newUser: User = { id: Date.now().toString(), name, email };
-    localStorage.setItem('user', JSON.stringify(newUser));
-    setUser(newUser);
-    router.push("/"); // Redireciona para a home após o login
+  const login = (email: string, pass: string) => {
+    const foundUser = users.find(u => u.email === email && u.senha === pass);
+    
+    if (foundUser) {
+      localStorage.setItem('user', JSON.stringify(foundUser));
+      setUser(foundUser);
+      router.push("/"); // Redireciona para a home após o login
+    } else {
+        toast({
+            variant: "destructive",
+            title: "Erro de Login",
+            description: "Email ou senha incorretos.",
+        });
+    }
   };
 
   const logout = () => {

@@ -11,15 +11,14 @@ import { Eye, EyeOff } from "lucide-react";
 
 export default function LoginPage() {
   const { login } = useAuth();
-  const [email, setEmail] = useState("comprador@email.com");
-  const [password, setPassword] = useState("123456");
-  const [name, setName] = useState("Comprador Feliz");
+  const [email, setEmail] = useState("admin@email.com");
+  const [password, setPassword] = useState("admin123");
   const [showPassword, setShowPassword] = useState(false);
 
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    login(name, email);
+    login(email, password);
   };
 
   return (
@@ -28,20 +27,11 @@ export default function LoginPage() {
         <CardHeader>
           <CardTitle className="text-2xl font-headline">Login</CardTitle>
           <CardDescription>
-            Entre com seu email e senha para acessar sua conta (simulado)
+            Entre com seu email e senha para acessar sua conta.
           </CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleLogin} className="grid gap-4">
-             <div className="grid gap-2">
-              <Label htmlFor="name">Nome</Label>
-              <Input
-                id="name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                required
-              />
-            </div>
             <div className="grid gap-2">
               <Label htmlFor="email">Email</Label>
               <Input

@@ -102,4 +102,11 @@ export const users: User[] = [
     senha: 'admin123',
     type: 'admin',
   },
+  {
+    name: 'Admin',
+    cpf: '000.000.000-00',
+    email: 'cliente@email.com',
+    senha: 'cliente123',
+    type: 'client',
+  },
 ];

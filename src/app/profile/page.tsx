@@ -38,7 +38,11 @@ export default function ProfilePage() {
             <CardDescription>{user.email}</CardDescription>
         </CardHeader>
         <CardContent className="mt-4 flex flex-col gap-4">
-            <div className="text-center">
+            <div className="rounded-lg border bg-card p-4 text-sm">
+                <p className="font-semibold">Tipo de conta: <span className="font-normal capitalize p-1 rounded-md bg-muted">{user.type}</span></p>
+                <p className="font-semibold mt-2">CPF: <span className="font-normal">{user.cpf}</span></p>
+            </div>
+            <div className="text-center mt-4">
                 <h3 className="font-semibold text-lg mb-4">Histórico de Pedidos</h3>
                 <p className="text-muted-foreground">Nenhum pedido encontrado.</p>
                 {/* Em um app real, aqui seria mapeado o histórico de pedidos */}
