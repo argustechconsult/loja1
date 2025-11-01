@@ -25,6 +25,7 @@ export default function ProductPage({ params }: ProductPageProps) {
   }
 
   const handleAddToCart = () => {
+    if (!product) return;
     addToCart(product);
     toast({
         title: "Produto adicionado!",
