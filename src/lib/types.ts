@@ -22,3 +22,10 @@ export type CartItem = {
   image: string;
   quantity: number;
 };
+
+export type User = {
+  name: string;
+  cpf: string;
+  email: string;
+  type: 'client' | 'admin';
+};
