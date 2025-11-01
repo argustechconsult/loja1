@@ -39,7 +39,7 @@ export function Header() {
                 </Button>
               </li>
             ))}
-             {user?.type === 'admin' && (
+             {isAuthenticated && user?.type === 'admin' && (
               <li>
                 <Button variant="ghost" asChild>
                   <Link href="/admin">Admin</Link>
