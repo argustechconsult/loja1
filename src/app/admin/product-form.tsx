@@ -18,6 +18,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import type { Product, Category } from "@/lib/types"
+import { Upload } from "lucide-react"
 
 const formSchema = z.object({
   name: z.string().min(2, "O nome deve ter pelo menos 2 caracteres."),
@@ -139,7 +140,16 @@ export function ProductForm({ product, categories }: ProductFormProps) {
                  <FormItem>
                     <FormLabel>Upload de Imagens</FormLabel>
                     <FormControl>
-                        <Input type="file" multiple />
+                        <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed rounded-lg cursor-pointer bg-muted hover:bg-accent/50">
+                            <div className="flex flex-col items-center justify-center pt-5 pb-6">
+                                <Upload className="w-8 h-8 mb-4 text-muted-foreground" />
+                                <p className="mb-2 text-sm text-muted-foreground">
+                                    <span className="font-semibold">Clique para enviar</span> ou arraste e solte
+                                </p>
+                                <p className="text-xs text-muted-foreground">SVG, PNG, JPG or GIF (MAX. 800x400px)</p>
+                            </div>
+                            <Input id="dropzone-file" type="file" className="hidden" multiple />
+                        </label>
                     </FormControl>
                     <FormDescription>
                         Use @vercel/blob para o upload. Esta é uma simulação.
