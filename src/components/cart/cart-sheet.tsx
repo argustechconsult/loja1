@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { ShoppingCart } from "lucide-react";
 import {
   Sheet,
@@ -12,15 +14,35 @@ import {
 } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/hooks/use-cart";
+import { useAuth } from "@/hooks/use-auth";
+import { useToast } from "@/hooks/use-toast";
 import { CartItem } from "./cart-item";
 import { Separator } from "../ui/separator";
 import { ScrollArea } from "../ui/scroll-area";
 
 export function CartSheet() {
   const { cartItems, cartCount, cartTotal } = useCart();
+  const { isAuthenticated } = useAuth();
+  const router = useRouter();
+  const { toast } = useToast();
+  const [isOpen, setIsOpen] = useState(false);
+
+  const handleCheckout = () => {
+    if (!isAuthenticated) {
+        toast({
+            variant: "destructive",
+            title: "Acesso Negado",
+            description: "Você precisa estar logado para finalizar a compra.",
+        });
+        router.push("/auth/login?redirect=/checkout");
+    } else {
+        router.push("/checkout");
+    }
+    setIsOpen(false);
+  }
 
   return (
-    <Sheet>
+    <Sheet open={isOpen} onOpenChange={setIsOpen}>
       <SheetTrigger asChild>
         <Button variant="ghost" size="icon" className="relative">
           <ShoppingCart className="h-5 w-5" />
@@ -53,8 +75,8 @@ export function CartSheet() {
                         <span>Total</span>
                         <span>R$ {cartTotal.toFixed(2).replace('.', ',')}</span>
                     </div>
-                    <Button asChild size="lg" className="w-full">
-                        <Link href="/checkout">Finalizar Compra</Link>
+                    <Button onClick={handleCheckout} size="lg" className="w-full">
+                        Finalizar Compra
                     </Button>
                 </div>
             </SheetFooter>
@@ -66,7 +88,7 @@ export function CartSheet() {
             <p className="text-sm text-muted-foreground">
               Adicione produtos para vê-los aqui.
             </p>
-            <Button asChild>
+            <Button asChild onClick={() => setIsOpen(false)}>
                 <Link href="/shop">Começar a comprar</Link>
             </Button>
           </div>
