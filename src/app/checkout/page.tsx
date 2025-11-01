@@ -10,18 +10,30 @@ import { Separator } from "@/components/ui/separator";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useToast } from "@/hooks/use-toast";
+import { useAuth } from "@/hooks/use-auth";
+import { Loader2 } from "lucide-react";
 
 export default function CheckoutPage() {
   const { cartItems, cartTotal, cartCount, clearCart } = useCart();
+  const { isAuthenticated, isLoading: isAuthLoading } = useAuth();
   const router = useRouter();
   const { toast } = useToast();
 
   useEffect(() => {
-    if (cartCount === 0) {
-      router.push("/shop");
+    if (!isAuthLoading) {
+      if (!isAuthenticated) {
+        toast({
+          variant: "destructive",
+          title: "Acesso Negado",
+          description: "Você precisa estar logado para finalizar a compra.",
+        });
+        router.push("/auth/login?redirect=/checkout");
+      } else if (cartCount === 0) {
+        router.push("/shop");
+      }
     }
-  }, [cartCount, router]);
-  
+  }, [isAuthenticated, isAuthLoading, cartCount, router, toast]);
+
   const handlePayment = (e: React.FormEvent) => {
     e.preventDefault();
     toast({
@@ -39,8 +51,13 @@ export default function CheckoutPage() {
     }, 2000);
   }
 
-  if (cartCount === 0) {
-    return null;
+  if (isAuthLoading || !isAuthenticated || cartCount === 0) {
+    return (
+        <div className="flex h-[60vh] flex-col items-center justify-center gap-4">
+            <Loader2 className="h-12 w-12 animate-spin text-primary" />
+            <p className="text-muted-foreground">Carregando informações...</p>
+        </div>
+    );
   }
 
   return (
