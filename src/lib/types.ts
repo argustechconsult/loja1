@@ -26,6 +26,7 @@ export type CartItem = {
 export type User = {
   name: string;
   cpf: string;
+  senha: string;
   email: string;
   type: 'client' | 'admin';
 };

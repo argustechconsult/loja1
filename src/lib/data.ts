@@ -1,4 +1,4 @@
-import type { Product, Category } from './types';
+import type { Product, Category, User } from './types';
 import { PlaceHolderImages } from './placeholder-images';
 
 export const categories: Category[] = [
@@ -93,3 +93,13 @@ export const products: Product[] = [
 ];
 
 export const featuredProducts = products.slice(0, 4);
+
+export const users: User[] = [
+  {
+    name: 'Admin',
+    cpf: '000.000.000-00',
+    email: 'admin@email.com',
+    senha: 'admin123',
+    type: 'admin',
+  },
+];
