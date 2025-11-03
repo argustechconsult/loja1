@@ -4,7 +4,12 @@ import AbacatePay from 'abacate-pay-sdk';
 import { z } from 'zod';
 import { clearCart } from '@/hooks/use-cart-server'; // Fictional server-side cart clearing
 
-const abacatePay = new AbacatePay(process.env.ABACATE_PAY_API_KEY!);
+// Use a chave de API do ambiente, garantindo que ela não seja nula.
+const apiKey = process.env.ABACATE_PAY_API_KEY;
+if (!apiKey) {
+  throw new Error("A chave de API da Abacate Pay não foi configurada.");
+}
+const abacatePay = new AbacatePay(apiKey);
 
 const PaymentInputSchema = z.object({
   amount: z.number().positive(),
