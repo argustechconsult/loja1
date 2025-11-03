@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { useCart } from "@/hooks/use-cart";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
@@ -12,12 +12,22 @@ import { useRouter } from "next/navigation";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/use-auth";
 import { Loader2 } from "lucide-react";
+import { createPayment } from "./actions";
 
 export default function CheckoutPage() {
   const { cartItems, cartTotal, cartCount, clearCart } = useCart();
-  const { isAuthenticated, isLoading: isAuthLoading } = useAuth();
+  const { user, isAuthenticated, isLoading: isAuthLoading } = useAuth();
   const router = useRouter();
   const { toast } = useToast();
+  const [isPending, startTransition] = useTransition();
+
+  // State for form fields
+  const [fullName, setFullName] = useState("");
+  const [email, setEmail] = useState("");
+  const [address, setAddress] = useState("");
+  const [city, setCity] = useState("");
+  const [zip, setZip] = useState("");
+
 
   useEffect(() => {
     if (!isAuthLoading) {
@@ -34,21 +44,45 @@ export default function CheckoutPage() {
     }
   }, [isAuthenticated, isAuthLoading, cartCount, router, toast]);
 
-  const handlePayment = (e: React.FormEvent) => {
-    e.preventDefault();
-    toast({
-        title: "Redirecionando para pagamento...",
-        description: "Você será redirecionado para o Abacate Pay 🥑."
-    });
+  useEffect(() => {
+    if (user) {
+      setFullName(user.name);
+      setEmail(user.email);
+    }
+  }, [user])
 
-    setTimeout(() => {
-        if (Math.random() > 0.1) {
-            clearCart();
-            router.push('/checkout/success');
-        } else {
-            router.push('/checkout/error');
-        }
-    }, 2000);
+  const handlePayment = async (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    startTransition(async () => {
+      toast({
+        title: "Processando seu pedido...",
+        description: "Aguarde enquanto criamos seu link de pagamento.",
+      });
+
+      const paymentData = {
+        amount: Math.round(cartTotal * 100), // Abacate Pay espera o valor em centavos
+        description: `Pedido #${new Date().getTime()}`,
+        customerEmail: email,
+      };
+
+      const result = await createPayment(paymentData);
+      
+      if (result.success && result.url) {
+        toast({
+            title: "Redirecionando para pagamento...",
+            description: "Você será redirecionado para o Abacate Pay 🥑."
+        });
+        clearCart(); // Limpa o carrinho no lado do cliente
+        router.push(result.url); // Redireciona para o gateway
+      } else {
+        toast({
+            variant: "destructive",
+            title: "Erro no Pagamento",
+            description: result.error || "Não foi possível criar o link de pagamento. Tente novamente.",
+        });
+      }
+    });
   }
 
   if (isAuthLoading || !isAuthenticated || cartCount === 0) {
@@ -72,24 +106,24 @@ export default function CheckoutPage() {
             <CardContent className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="name">Nome Completo</Label>
-                <Input id="name" required />
+                <Input id="name" value={fullName} onChange={(e) => setFullName(e.target.value)} required />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="email">Email</Label>
-                <Input id="email" type="email" required />
+                <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="address">Endereço</Label>
-                <Input id="address" required />
+                <Input id="address" value={address} onChange={(e) => setAddress(e.target.value)} required />
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="city">Cidade</Label>
-                  <Input id="city" required />
+                  <Input id="city" value={city} onChange={(e) => setCity(e.target.value)} required />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="zip">CEP</Label>
-                  <Input id="zip" required />
+                  <Input id="zip" value={zip} onChange={(e) => setZip(e.target.value)} required />
                 </div>
               </div>
             </CardContent>
@@ -120,7 +154,8 @@ export default function CheckoutPage() {
               </div>
             </CardContent>
             <CardFooter>
-              <Button type="submit" size="lg" className="w-full">
+              <Button type="submit" size="lg" className="w-full" disabled={isPending}>
+                {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Ir para o Pagamento com Abacate Pay 🥑
               </Button>
             </CardFooter>
